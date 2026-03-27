@@ -13,7 +13,10 @@ import { CreateProductv2 } from "@/lib/productUpload";
 import Link from "next/link";
 
 export default function ProductTable() {
-    const { data: products, isLoading, error } = useGetProductsQuery();
+    const { data: products, isLoading, error } = useGetProductsQuery(
+        undefined,
+        { refetchOnMountOrArgChange: true },
+    );
 
     if (isLoading) {
         return <p className="text-center mt-10">Loading products...</p>;

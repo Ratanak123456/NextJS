@@ -1,9 +1,8 @@
 import { Category } from "./types/responseProducts";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
+import { API_BASE } from "./apiBase";
 
 export async function getCategory() {
-    const res = await fetch(`${API}/api/v1/categories`, {
+    const res = await fetch(`${API_BASE}/api/v1/categories`, {
         cache: "no-store",
     });
     const data: Category[] = await res.json();

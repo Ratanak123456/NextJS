@@ -1,5 +1,6 @@
 import { loadUserDetail } from "@/lib/fetchData";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 
 export default async function Page({
     params,
@@ -8,6 +9,9 @@ export default async function Page({
 }) {
     const { id } = await params;
     const user = await loadUserDetail(id);
+    if (!user) {
+        notFound();
+    }
     return (
         <div>
             <h1>{user.name}</h1>
